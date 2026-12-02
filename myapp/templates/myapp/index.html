@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Portal</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #EAF4F4; margin: 0; padding: 20px; }
+        .header { background: #176B87; color: white; padding: 15px 25px; display: flex; justify-content: space-between; align-items: center; border-radius: 6px; }
+        .container { display: flex; gap: 20px; margin-top: 20px; }
+        .box { background: white; padding: 20px; border-radius: 6px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background: #176B87; color: white; }
+        button { background: #2E8B57; color: white; border: none; padding: 10px 15px; cursor: pointer; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h2>Employee Web Portal</h2>
+        <form action="{% url 'logout' %}" method="post">
+            {% csrf_token %}
+            <span>Welcome, {{ user.username }} | </span>
+            <button type="submit" style="background:#D9534F;">Logout</button>
+        </form>
+    </div>
+    <div class="container">
+        <div class="box" style="width: 30%;">
+            <h3>Register New Employee</h3>
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit">Save Employee</button>
+            </form>
+        </div>
+        <div class="box" style="width: 70%;">
+            <h3>Employee Directory (Live Database)</h3>
+            <table>
+                <tr><th>ID</th><th>Name</th><th>Position</th><th>Department</th><th>Status</th></tr>
+                {% for emp in employees %}
+                <tr>
+                    <td>{{ emp.id }}</td>
+                    <td>{{ emp.name }}</td>
+                    <td>{{ emp.position }}</td>
+                    <td>{{ emp.department }}</td>
+                    <td>{% if emp.is_active %}Active{% else %}Inactive{% endif %}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="5">No employees found.</td></tr>
+                {% endfor %}
+            </table>
+        </div>
+    </div>
+</body>
+</html>
